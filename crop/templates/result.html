@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🌾 Crop Recommendation Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Rubik', sans-serif;
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Floating leaves */
+        .leaf {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: url('https://cdn-icons-png.flaticon.com/512/427/427735.png') no-repeat center/contain;
+            opacity: 0.15;
+            animation: float 12s linear infinite;
+        }
+        .leaf:nth-child(1){ top:15%; left:10%; animation-duration:14s; }
+        .leaf:nth-child(2){ top:65%; left:85%; animation-duration:16s; }
+        .leaf:nth-child(3){ top:50%; left:40%; animation-duration:18s; }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(180deg);}
+            100% { transform: translateY(0) rotate(360deg);}
+        }
+
+        /* Glassmorphic card */
+        .result-box {
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(18px);
+            border-radius: 25px;
+            padding: 40px 35px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            z-index: 1;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            0% { transform: translateY(-50px); opacity:0; }
+            100% { transform: translateY(0); opacity:1; }
+        }
+
+        h2 {
+            color: #2e7d32;
+            font-size: 26px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Button */
+        a {
+            display: inline-block;
+            padding: 14px 28px;
+            margin-top: 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #43a047, #81c784);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+            transition: 0.4s;
+        }
+        a:hover {
+            background: linear-gradient(135deg, #81c784, #43a047);
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        @media(max-width:500px){
+            .result-box { padding: 30px 20px; }
+            h2 { font-size: 22px; }
+            a { font-size:16px; padding:12px 22px; }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Floating leaves -->
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+
+    <div class="result-box">
+        <h2>🌾 Recommended Crop: {{ crop }}</h2>
+        <a href="/">Predict Again</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🌾 Crop Recommendation Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Rubik', sans-serif;
+            background: linear-gradient(135deg, #d0f0c0, #f5f5dc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: url('https://cdn-icons-png.flaticon.com/512/427/427735.png') no-repeat center/contain;
+            opacity: 0.15;
+            animation: float 12s linear infinite;
+        }
+        .leaf:nth-child(1){ top:15%; left:10%; animation-duration:14s; }
+        .leaf:nth-child(2){ top:65%; left:85%; animation-duration:16s; }
+        .leaf:nth-child(3){ top:50%; left:40%; animation-duration:18s; }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(180deg);}
+            100% { transform: translateY(0) rotate(360deg);}
+        }
+
+        .container {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(18px);
+            border-radius: 25px;
+            padding: 40px 35px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            color: #1b5e20;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .input-field { position: relative; }
+        .input-field input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+            background: rgba(255,255,255,0.25);
+            color: #1b5e20;
+            font-weight: 500;
+        }
+        .input-field input::placeholder { color: #33691e; }
+        .input-field::before { content: '🌿'; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); }
+        .input-field input:focus {
+            background: rgba(255,255,255,0.35);
+            box-shadow: 0 0 10px rgba(0,128,0,0.5);
+        }
+
+        button {
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #4caf50, #81c784);
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        button:hover {
+            background: linear-gradient(135deg, #81c784, #4caf50);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        @media(max-width:500px){
+            .container { padding: 30px 20px; }
+            button { font-size:16px; padding:12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+
+    <div class="container">
+        <h2>🌾 Crop Recommendation</h2>
+        <form action="/predict" method="POST">
+            <div class="input-field"><input type="text" name="N" placeholder="Nitrogen (N)" required></div>
+            <div class="input-field"><input type="text" name="P" placeholder="Phosphorus (P)" required></div>
+            <div class="input-field"><input type="text" name="K" placeholder="Potassium (K)" required></div>
+            <div class="input-field"><input type="text" name="temperature" placeholder="Temperature (°C)" required></div>
+            <div class="input-field"><input type="text" name="humidity" placeholder="Humidity (%)" required></div>
+            <div class="input-field"><input type="text" name="ph" placeholder="pH" required></div>
+            <div class="input-field"><input type="text" name="rainfall" placeholder="Rainfall (mm)" required></div>
+            <button type="submit">Predict Crop</button>
+        </form>
+    </div>
+</body>
+</html>
